@@ -1,6 +1,6 @@
-// 대장 플레이 전용 서비스 워커. 범위는 /daejang-play/ 안쪽만 (다른 앱에 영향 없음).
-// 인터넷 먼저, 끊기면 마지막으로 받은 화면을 보여 준다. 캐시 이름은 daejang-play- 로만 시작.
-const CACHE = 'daejang-play-v2';
+// ????뚮젅???꾩슜 ?쒕퉬???뚯빱. 踰붿쐞??/daejang-play/ ?덉そ留?(?ㅻⅨ ?깆뿉 ?곹뼢 ?놁쓬).
+// ?명꽣??癒쇱?, ?딄린硫?留덉?留됱쑝濡?諛쏆? ?붾㈃??蹂댁뿬 以?? 罹먯떆 ?대쫫? daejang-play- 濡쒕쭔 ?쒖옉.
+const CACHE = 'daejang-play-v3';
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

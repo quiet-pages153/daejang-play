@@ -12,85 +12,123 @@
     * { box-sizing: border-box; }
     :root {
       font-family: system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      color: #2a0f26;
-      background: #f7eaf3;
-      --green: #6a0f5c;
-      --surface: #f6dcec;
-      --muted: #4f3048;
+      color: #241520;
+      background: #f8e8f2;
+      --plum: #55074a;
+      --surface: #f8e8f2;
+      --muted: #614258;
     }
-    body { margin: 0; }
+    body { margin: 0; font-size: 1rem; line-height: 1.45; }
     body.detail-open { overflow: hidden; }
     [hidden] { display: none !important; }
     h1, h2, p, figure { margin: 0; }
-    h1, h2 { font-size: 1.375rem; line-height: 1.25; }
+    h1, h2 { font-size: 1.375rem; line-height: 1.25; font-weight: 850; letter-spacing: -.045em; }
     img { display: block; max-width: 100%; }
     button, input { font: inherit; color: inherit; }
     button { cursor: pointer; }
     a { color: inherit; text-decoration: none; }
-    :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
-    .shell { width: 100%; max-width: 480px; margin-inline: auto; background: #fff8fc; }
+    :focus-visible, .search:focus-within { outline: 3px solid #a32878; outline-offset: 2px; }
+    .shell { width: 100%; max-width: 480px; margin-inline: auto; background: white; }
     #store { min-height: 100vh; }
-    .masthead { padding: 20px 16px 12px; }
-    .brand { display: flex; align-items: center; gap: 12px; color: var(--green); }
-    .brand img { flex: none; }
+    .masthead { display: grid; gap: 11px; padding: 16px 16px 0; }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .brand img { flex: none; border-radius: 12px; object-fit: contain; }
+    .brand h1 { min-width: 0; font-size: 1.25rem; letter-spacing: -.05em; }
     .brand .site-install {
-      flex: none; margin-inline-start: auto; min-height: 40px;
+      flex: none; margin-inline-start: auto; border-radius: 999px;
       font-size: .875rem; white-space: nowrap;
     }
-    .search {
-      display: block; width: 100%; min-height: 48px; margin-top: 16px;
-      padding: 10px 12px; border: 0; border-radius: 12px; background: var(--surface);
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      padding: 14px 10px 14px 15px; border-radius: 19px;
+      background: linear-gradient(112deg, #55074a, #991057 63%, #ee2584);
+      color: white;
     }
-    .search::placeholder { color: var(--muted); opacity: 1; }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px; }
+    .hero p { max-width: 61%; font-size: .875rem; font-weight: 650; }
+    .hero .welcome {
+      margin-bottom: 7px; font-size: 1.625rem; line-height: 1.12;
+      font-weight: 850; letter-spacing: -.05em;
+    }
+    .hero img {
+      position: absolute; z-index: -1; right: 7px; bottom: 6px;
+      width: min(37%, 122px); height: auto; object-fit: contain; border-radius: 21px;
+    }
+    .search {
+      display: flex; align-items: center; gap: 10px; min-width: 0;
+      padding: 0 12px; border-radius: 13px; background: var(--surface); color: var(--plum);
+    }
+    .search svg { flex: none; }
+    .search input {
+      width: 100%; min-width: 0; min-height: 48px;
+      padding: 0; border: 0; background: transparent; color: #241520;
+    }
+    .search input::placeholder { color: var(--muted); opacity: 1; }
+    .search input:focus { outline: none; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 0; }
+    .filters .action { min-width: 60px; border-radius: 999px; }
     .action {
       display: inline-flex; align-items: center; justify-content: center;
-      min-height: 48px; padding: 8px 12px; border: 0; border-radius: 12px;
-      background: var(--surface); font-weight: 750; text-align: center;
+      min-width: 44px; min-height: 44px; padding: 0 13px; border: 0; border-radius: 13px;
+      background: var(--surface); color: var(--plum); font-weight: 750; text-align: center;
     }
-    .primary, .action[aria-pressed="true"] { background: var(--green); color: white; }
-    .featured { margin-top: 24px; }
-    .featured h2 { padding-inline: 16px; }
+    .primary, .action[aria-pressed="true"] { background: var(--plum); color: white; }
+    .featured { padding: 14px 16px 0; }
     .rail {
-      display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
-      padding: 10px 16px; scroll-padding-inline: 16px;
+      display: grid; grid-auto-flow: column; grid-auto-columns: min(156px, 72%);
+      gap: 10px; margin-inline: -16px; padding: 8px 16px;
+      overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity;
+      scroll-padding-inline: 16px; scrollbar-width: thin;
     }
     .card {
-      display: block; flex: 0 0 84%; min-width: 0; min-height: 48px;
-      scroll-snap-align: start; border-radius: 16px; overflow: hidden;
-      background: var(--surface); font-weight: 750;
+      display: grid; min-width: 0;
+      scroll-snap-align: start; border-radius: 18px; overflow: hidden;
+      background: var(--surface); box-shadow: 0 3px 10px #55074a33;
     }
-    .card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
-    .rail { scrollbar-width: none; }
-    .rail::-webkit-scrollbar { display: none; }
-    .card span { display: block; padding: 10px 12px; }
-    .apps { display: grid; gap: 8px; list-style: none; margin: 12px 0 0; padding: 0 16px; }
+    .card img, .card strong { grid-area: 1 / 1; }
+    .card img { width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: cover; object-position: top; }
+    .card strong {
+      align-self: end; padding: 28px 12px 10px; color: white; font-size: 1rem;
+      background: linear-gradient(transparent, #200b1af2 70%);
+    }
+    .rail:focus-visible, .card:focus-visible { outline-offset: -3px; }
+    .app-section { padding: 9px 16px 16px; }
+    .apps { display: grid; gap: 6px; list-style: none; margin: 6px 0 0; padding: 0; }
     .app-row {
       display: grid; grid-template-columns: minmax(0, 1fr) auto;
-      gap: 8px; align-items: center; background: white; border-radius: 16px; padding: 8px;
+      gap: 8px; align-items: center; min-height: 68px;
+      background: var(--surface); border-radius: 18px; padding: 5px 8px;
     }
     .app-entry {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 10px; min-height: 64px;
-      border-radius: 12px;
+      display: grid; grid-template-columns: auto minmax(0, 1fr);
+      align-items: center; gap: 8px; min-height: 44px; border-radius: 14px;
     }
+    .app-row > .action { min-width: 54px; padding-inline: 8px; font-size: .875rem; }
     .app-icon { border-radius: 15px; object-fit: cover; flex: none; }
-    .app-copy { flex: 1 1 100px; min-width: 0; }
+    .app-entry .app-icon { border-radius: 14px; }
+    .app-copy { min-width: 0; line-height: 1.25; }
     .app-name { display: block; }
     .byline, .hint, footer { font-size: .875rem; color: var(--muted); }
-    .byline { display: block; }
-    .empty { padding: 20px 16px; font-weight: 750; }
+    .byline { display: block; line-height: 1.35; }
+    .app-copy .byline { line-height: inherit; }
+    .app-copy .app-line {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .empty { padding-block: 12px; font-weight: 750; }
     footer { display: grid; gap: 4px; padding: 24px 16px; text-align: center; }
-    #detail { position: fixed; inset: 0; overflow-y: auto; background: #f7eaf3; }
+    #detail { position: fixed; inset: 0; z-index: 10; overflow-y: auto; background: var(--surface); }
     #detail, .detail-shots { scrollbar-width: none; }
     #detail::-webkit-scrollbar, .detail-shots::-webkit-scrollbar { display: none; }
     .detail-shell { min-height: 100%; padding: 16px; }
+    #back { gap: 8px; border-radius: 999px; }
     .detail-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 20px; }
     .detail-heading div { min-width: 0; }
     .stats {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px; list-style: none; padding: 0; margin: 18px 0;
     }
-    .stats li { padding: 9px 5px; border-radius: 12px; background: var(--surface); text-align: center; }
+    .stats li { padding: 9px 5px; border-radius: 18px; background: var(--surface); text-align: center; }
+    .stats .byline, .detail-heading p { line-height: 1.35; }
     .install { display: flex; width: 100%; }
     .hint { margin-top: 8px; }
     .detail-shot { margin-top: 20px; }
@@ -100,15 +138,39 @@
     }
     .detail-shots img {
       flex: 0 0 128px; width: 128px; height: auto; aspect-ratio: 390 / 844;
-      border-radius: 12px; scroll-snap-align: start;
+      border-radius: 18px; scroll-snap-align: start;
     }
-    .detail-copy { display: grid; gap: 12px; margin-top: 16px; }
-    .joke, .update { padding: 12px; border-radius: 12px; background: var(--surface); }
-    .joke h2 { margin-bottom: 6px; }
+    .detail-copy { display: grid; gap: 20px; margin-top: 20px; }
+    .detail-copy h2 { margin-bottom: 8px; }
+    .points {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px; list-style: none; margin: 0; padding: 0;
+    }
+    .points li {
+      display: grid; grid-template-columns: auto minmax(0, 1fr);
+      align-items: start; gap: 6px; padding: 10px;
+      border-radius: 18px; background: var(--surface);
+    }
+    .point-number {
+      display: grid; place-items: center; width: 1.5em; aspect-ratio: 1;
+      border-radius: 50%; background: var(--plum); color: white;
+      font-size: .875rem; font-weight: 750;
+    }
+    @media (width < 360px) {
+      .points { grid-template-columns: minmax(0, 1fr); }
+    }
+    .detail-copy > section:first-child, .joke, .update {
+      padding: 12px; border-radius: 18px; background: var(--surface);
+    }
+    .update-label {
+      display: inline-block; margin-inline-end: 6px; padding: 2px 8px;
+      border-radius: 999px; background: var(--plum); color: white;
+      font-size: .875rem; font-weight: 750;
+    }
     .shell { overflow-wrap: anywhere; }
     .install-guide {
       width: min(400px, calc(100% - 32px)); padding: 20px;
-      color: inherit; border: 0; border-radius: 16px; background: #fff8fc;
+      color: inherit; border: 0; border-radius: 19px; background: white;
     }
     .install-guide::backdrop { background: rgb(42 15 38 / 55%); }
     .install-guide ul { display: grid; gap: 8px; padding-inline-start: 22px; }
@@ -119,11 +181,19 @@
   <div id="store" class="shell">
     <header class="masthead">
       <div class="brand">
-        <img src="logo.png" alt="" width="48" height="48">
+        <img src="logo.png" alt="" width="40" height="40">
         <h1>대장 플레이</h1>
-        <button id="site-install" class="action primary site-install" type="button" hidden>앱 설치</button>
+        <button id="site-install" class="action site-install" type="button" hidden>앱 설치</button>
       </div>
-      <input id="search" class="search" type="search" aria-label="앱 이름 또는 설명 검색" placeholder="앱 이름 또는 설명 검색" autocomplete="off">
+      <div class="hero">
+        <p class="welcome">어서 와요,<br>대장 플레이</p>
+        <p id="greeting"></p>
+        <img src="logo.png" alt="" width="122" height="122">
+      </div>
+      <label class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.4 4.4"/></svg>
+        <input id="search" type="search" aria-label="앱 이름 또는 설명 검색" placeholder="앱 이름 또는 설명 검색" autocomplete="off">
+      </label>
     </header>
     <main>
       <div class="filters" role="group" aria-label="앱 분류">
@@ -133,24 +203,30 @@
       </div>
       <section id="featured" class="featured" aria-labelledby="featured-title">
         <h2 id="featured-title">대장 추천</h2>
-        <div id="rail" class="rail"></div>
+        <div id="rail" class="rail" role="region" aria-label="추천 앱 가로 목록" tabindex="0"></div>
       </section>
-      <ul id="apps" class="apps" aria-label="앱 목록"></ul>
-      <p id="empty" class="empty" role="status" hidden>대장이 아직 안 만듦</p>
+      <section class="app-section" aria-labelledby="apps-title">
+        <h2 id="apps-title">앱 목록</h2>
+        <ul id="apps" class="apps" aria-label="앱 목록"></ul>
+        <p id="empty" class="empty" role="status" hidden>대장이 아직 안 만듦</p>
+      </section>
     </main>
-    <footer><p>결제 없음 · 광고 없음 · 대장 잔소리만 있음</p><p>© 대장</p></footer>
+    <footer><p id="footer-message">결제 없음 · 광고 없음 · 대장 잔소리만 있음</p><p>© 대장</p></footer>
   </div>
   <div id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
     <main class="shell detail-shell">
-      <button id="back" class="action" type="button">뒤로</button>
+      <button id="back" class="action" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+        뒤로
+      </button>
       <div class="detail-heading">
         <img id="detail-icon" class="app-icon" alt="" width="88" height="88">
-        <div><h1 id="detail-title"></h1><p>개발자: 대장</p></div>
+        <div><h1 id="detail-title"></h1><p class="byline">개발자: 대장</p></div>
       </div>
       <ul class="stats" aria-label="앱 정보">
-        <li><strong>★5.0</strong><br>(리뷰 1개)</li>
-        <li><strong>다운로드</strong><br>대장 가족</li>
-        <li><strong>광고</strong><br>0개</li>
+        <li><strong>★5.0</strong><span class="byline">(리뷰 1개)</span></li>
+        <li><strong>다운로드</strong><span id="downloads" class="byline"></span></li>
+        <li><strong>광고</strong><span class="byline">0개</span></li>
       </ul>
       <a id="install" class="action primary install">설치하러 가기</a>
       <p class="hint">크롬(아이폰은 사파리)에서 열리면 메뉴의 '홈 화면에 추가'를 누르면 설치돼요</p>
@@ -159,9 +235,16 @@
         <div id="detail-shots" class="detail-shots"></div>
       </section>
       <div class="detail-copy">
-        <p id="detail-line"></p>
+        <section><h2>앱 소개</h2><p id="detail-desc"></p></section>
+        <section>
+          <h2>이런 점이 좋아요</h2>
+          <ol id="detail-points" class="points" role="list"></ol>
+        </section>
         <section class="joke"><h2>대장 한마디</h2><p id="detail-joke"></p></section>
-        <p class="update">업데이트 내역: 대장이 마음에 안 들어서 또 고침</p>
+        <section class="update">
+          <h2>업데이트 소식</h2>
+          <p><span class="update-label">새 소식</span><span id="detail-update"></span></p>
+        </section>
       </div>
     </main>
   </div>
@@ -269,7 +352,14 @@
     const list = byId('apps');
     const tabs = document.querySelectorAll('[data-category]');
     let category = 'all';
+    const lastDetailMessages = new Map();
+    const downloadMessages = ['대장 가족', '대장 친구들', '대장 본인 포함', '셀 수 없음(안 셈)'];
     let opener;
+
+    function pickMessage(messages, previous) {
+      const choices = messages.filter(message => message !== previous);
+      return choices[Math.floor(Math.random() * choices.length)];
+    }
 
     function openAppLink(event) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -318,7 +408,7 @@
         const card = detailLink(app, 'card');
         const shot = makeShot(app.shots[0], '');
         shot.style.backgroundColor = app.color;
-        card.append(shot, make('span', '', app.name));
+        card.append(shot, make('strong', '', app.name));
         rail.append(card);
 
         const row = make('li', 'app-row');
@@ -326,11 +416,13 @@
         const icon = make('img', 'app-icon');
         icon.src = app.icon;
         icon.alt = '';
-        icon.width = icon.height = 64;
+        icon.width = icon.height = 54;
         const copy = make('span', 'app-copy');
+        const line = make('span', 'byline app-line', app.line);
+        line.title = app.line;
         copy.append(make('strong', 'app-name', app.name),
-          make('span', 'byline', app.cat === 'game' ? '게임' : '도구'),
-          make('span', 'byline', '★5.0 · 리뷰 1개(대장)'));
+          line,
+          make('span', 'byline', '★5.0 · ' + (app.cat === 'game' ? '게임' : '도구')));
         entry.append(icon, copy);
         const open = make('a', 'action primary', '열기');
         open.href = app.url;
@@ -349,8 +441,21 @@
         detailShots.replaceChildren(...app.shots.map((src, index) =>
           makeShot(src, app.name + ' 화면 ' + (index + 1))
         ));
-        byId('detail-line').textContent = app.line;
-        byId('detail-joke').textContent = app.joke;
+        byId('detail-desc').textContent = app.desc;
+        byId('detail-points').replaceChildren(...app.points.map((point, index) => {
+          const card = make('li', '');
+          const number = make('span', 'point-number', index + 1);
+          number.setAttribute('aria-hidden', 'true');
+          card.append(number, make('span', '', point));
+          return card;
+        }));
+        const previous = lastDetailMessages.get(app.id);
+        const joke = pickMessage(app.jokes, previous?.joke);
+        const update = pickMessage(app.updates, previous?.update);
+        lastDetailMessages.set(app.id, { joke, update });
+        byId('detail-joke').textContent = joke;
+        byId('detail-update').textContent = update;
+        byId('downloads').textContent = pickMessage(downloadMessages);
         byId('install').href = app.url;
         detail.hidden = false;
         store.inert = true;
@@ -398,6 +503,17 @@
       }
     });
     window.addEventListener('hashchange', syncDetail);
+    byId('greeting').textContent = pickMessage([
+      '오늘도 대장이 만든 앱 구경하세요',
+      '대장이 밤새 만든 앱들이에요',
+      '마음에 들면 대장에게 칭찬 한마디'
+    ]);
+    byId('footer-message').textContent = pickMessage([
+      '결제 없음 · 광고 없음 · 대장 잔소리만 있음',
+      '모든 앱 무료 · 대신 칭찬은 유료',
+      '고객센터: 대장에게 직접 말하기',
+      '별점 5.0 · 평가자 1명(대장)'
+    ]);
     renderApps();
     syncDetail();
   </script>
