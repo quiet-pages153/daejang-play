@@ -153,7 +153,7 @@
         <li><strong>광고</strong><br>0개</li>
       </ul>
       <a id="install" class="action primary install">설치하러 가기</a>
-      <p class="hint">앱이 열리면 '홈 화면에 추가'를 누르면 설치돼요</p>
+      <p class="hint">크롬(아이폰은 사파리)에서 열리면 메뉴의 '홈 화면에 추가'를 누르면 설치돼요</p>
       <section class="detail-shot" aria-labelledby="preview-title">
         <h2 id="preview-title">미리 보기</h2>
         <div id="detail-shots" class="detail-shots"></div>
@@ -178,6 +178,44 @@
     </form>
   </dialog>
   <script>
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 0);
+    const isKakao = /KAKAOTALK/i.test(navigator.userAgent);
+
+    function openInBrowser(url) {
+      if (isAndroid) {
+        const target = new URL(url);
+        const scheme = target.protocol.slice(0, -1);
+        location.href = 'intent://' + target.href.slice(target.protocol.length + 2) +
+          '#Intent;scheme=' + scheme + ';package=com.android.chrome;S.browser_fallback_url=' +
+          encodeURIComponent(url) + ';end';
+      } else if (isIOS) {
+        if (isKakao) {
+          location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+        } else if (!window.open(url, '_blank')) {
+          location.href = url;
+        }
+      } else {
+        // The noopener feature returns null even when the new tab opens.
+        const tab = window.open('', '_blank');
+        if (tab) {
+          tab.opener = null;
+          tab.location.href = url;
+        } else {
+          location.href = url;
+        }
+      }
+    }
+
+    if (isKakao && (isAndroid || isIOS)) {
+      const currentUrl = new URL(location.href);
+      if (currentUrl.searchParams.get('from') !== 'kakao') {
+        currentUrl.searchParams.set('from', 'kakao');
+        openInBrowser(currentUrl.href);
+      }
+    }
+
     const siteInstallButton = document.getElementById('site-install');
     const installGuide = document.getElementById('install-guide');
     const standaloneMode = window.matchMedia('(display-mode: standalone)');
@@ -232,6 +270,12 @@
     const tabs = document.querySelectorAll('[data-category]');
     let category = 'all';
     let opener;
+
+    function openAppLink(event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openInBrowser(event.currentTarget.href);
+    }
 
     function make(tag, className, content = '') {
       const element = document.createElement(tag);
@@ -290,6 +334,7 @@
         entry.append(icon, copy);
         const open = make('a', 'action primary', '열기');
         open.href = app.url;
+        open.addEventListener('click', openAppLink);
         open.setAttribute('aria-label', app.name + ' 열기');
         row.append(entry, open);
         list.append(row);
@@ -339,6 +384,7 @@
       });
     }
     byId('back').addEventListener('click', goBack);
+    byId('install').addEventListener('click', openAppLink);
     detail.addEventListener('keydown', event => {
       if (event.key === 'Escape') goBack();
       if (event.key === 'Tab') {
