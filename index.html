@@ -36,7 +36,8 @@
     .brand h1 { min-width: 0; font-size: 1.25rem; letter-spacing: -.05em; }
     .brand .site-install {
       flex: none; margin-inline-start: auto; border-radius: 999px;
-      font-size: .875rem; white-space: nowrap;
+      min-height: 44px; padding-inline: 18px; font-size: 1rem; font-weight: 750;
+      white-space: nowrap;
     }
     .hero {
       position: relative; isolation: isolate; overflow: hidden;
@@ -129,6 +130,17 @@
     .stats li { padding: 9px 5px; border-radius: 18px; background: var(--surface); text-align: center; }
     .stats .byline, .detail-heading p { line-height: 1.35; }
     .install { display: flex; width: 100%; }
+    #share {
+      margin-left: auto; min-height: 40px; padding: 0 14px; gap: 6px;
+      font-size: .9375rem; border: 1.5px solid var(--plum); background: white;
+    }
+    #toast {
+      position: fixed; z-index: 11; bottom: calc(16px + env(safe-area-inset-bottom));
+      left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px);
+      padding: 10px 16px; border-radius: 12px; background: #2a0f26; color: white;
+      font-size: 1rem; text-align: center; pointer-events: none;
+    }
+    #toast:empty { padding: 0; }
     .hint { margin-top: 8px; }
     .detail-shot { margin-top: 28px; }
     .detail-shots {
@@ -169,12 +181,21 @@
     }
     .shell { overflow-wrap: anywhere; }
     .install-guide {
-      width: min(400px, calc(100% - 32px)); padding: 20px;
-      color: inherit; border: 0; border-radius: 19px; background: white; overflow-wrap: anywhere;
+      width: min(340px, 92vw); max-width: none; padding: 20px;
+      color: inherit; border: 0; border-radius: 24px; background: white;
+      overflow-wrap: anywhere; text-align: center;
     }
     .install-guide::backdrop { background: rgb(42 15 38 / 55%); }
-    .install-guide ul { display: grid; gap: 8px; padding-inline-start: 22px; }
-    .install-guide button { font-size: .875rem; }
+    .install-guide img { margin: 0 auto 12px; border-radius: 16px; }
+    .install-benefits { display: grid; gap: 8px; margin-block: 12px 16px; }
+    .install-guide ol, .install-guide ul {
+      display: grid; gap: 8px; margin: 0 0 16px; padding-inline-start: 24px; text-align: start;
+    }
+    .install-guide .primary {
+      width: 100%; min-height: 60px; font-size: 1.25rem; font-weight: 800;
+      background: linear-gradient(112deg, var(--plum), #ee2584);
+    }
+    #install-later { margin-top: 4px; background: transparent; font-size: 1rem; }
   </style>
 </head>
 <body>
@@ -222,6 +243,7 @@
       <div class="detail-heading">
         <img id="detail-icon" class="app-icon" alt="" width="88" height="88">
         <div><h1 id="detail-title"></h1><p class="byline">개발자: 대장</p></div>
+        <button id="share" class="action" type="button"><span aria-hidden="true">↗</span>공유</button>
       </div>
       <ul class="stats" aria-label="앱 정보">
         <li><strong>★5.0</strong><span class="byline">(리뷰 1개)</span></li>
@@ -250,17 +272,32 @@
         </section>
       </div>
     </main>
+    <div id="toast" role="status"></div>
   </div>
   <dialog id="install-guide" class="install-guide" aria-labelledby="install-guide-title">
-    <h2 id="install-guide-title">앱 설치 방법</h2>
-    <ul>
+    <img src="logo.png" alt="" width="72" height="72">
+    <h2 id="install-guide-title">대장 플레이를 폰에 깔아요</h2>
+    <div class="install-benefits">
+      <p>한 번 깔아 두면 홈 화면 아이콘으로 바로 열려요.</p>
+      <p>인터넷 주소창 없이 앱처럼 넓게 보여요.</p>
+      <p>대장이 새 앱을 올리면 여기서 제일 먼저 보여요.</p>
+    </div>
+    <ol id="ios-install-steps" hidden>
+      <li>아래 가운데 공유 버튼(□↑) 누르기</li>
+      <li>'홈 화면에 추가' 누르기</li>
+      <li>오른쪽 위 '추가' 누르기</li>
+    </ol>
+    <ul id="android-install-steps" hidden>
+      <li>크롬 메뉴 ⋮ → 홈 화면에 추가 / 앱 설치</li>
+    </ul>
+    <ul id="browser-install-steps" hidden>
       <li><strong>크롬</strong> · 주소창 오른쪽 설치 아이콘 또는 ⋮ 메뉴 → 전송, 저장 및 공유 → 페이지를 앱으로 설치</li>
       <li><strong>엣지</strong> · … 메뉴 → 앱 → 이 사이트를 앱으로 설치</li>
-      <li><strong>아이폰</strong> · 사파리 공유 버튼 → 홈 화면에 추가</li>
-      <li><strong>갤럭시</strong> · ⋮ 메뉴 → 홈 화면에 추가 / 앱 설치</li>
     </ul>
+    <button id="install-now" class="action primary" type="button" hidden>지금 설치하기</button>
     <form method="dialog">
-      <button class="action primary" type="submit" autofocus>닫기</button>
+      <button id="install-ok" class="action primary" type="submit" hidden>알겠어요</button>
+      <button id="install-later" class="action" type="submit" hidden>다음에 할게요</button>
     </form>
   </dialog>
   <script>
@@ -268,6 +305,7 @@
     const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 0);
     const isKakao = /KAKAOTALK/i.test(navigator.userAgent);
+    const isIOSSafari = isIOS && /Version\/.*Safari\//i.test(navigator.userAgent);
 
     function openInBrowser(url) {
       if (isAndroid) {
@@ -304,35 +342,58 @@
 
     const siteInstallButton = document.getElementById('site-install');
     const installGuide = document.getElementById('install-guide');
+    const installNow = document.getElementById('install-now');
+    const installOK = document.getElementById('install-ok');
+    const installLater = document.getElementById('install-later');
+    const iosInstallSteps = document.getElementById('ios-install-steps');
+    const androidInstallSteps = document.getElementById('android-install-steps');
+    const browserInstallSteps = document.getElementById('browser-install-steps');
     const standaloneMode = window.matchMedia('(display-mode: standalone)');
     let installPrompt;
     let siteInstalled = false;
+    let installGuideShown = false;
 
     function updateSiteInstallButton() {
-      siteInstallButton.hidden = siteInstalled || standaloneMode.matches || !!navigator.standalone;
+      siteInstallButton.hidden = isKakao || siteInstalled || standaloneMode.matches || !!navigator.standalone;
       if (siteInstallButton.hidden && installGuide.open) installGuide.close();
+    }
+
+    function showInstallGuide() {
+      if (siteInstallButton.hidden || isKakao) return;
+      const canPrompt = !!installPrompt;
+      installNow.hidden = installLater.hidden = !canPrompt;
+      installOK.hidden = canPrompt;
+      iosInstallSteps.hidden = canPrompt || !isIOS;
+      androidInstallSteps.hidden = canPrompt || !isAndroid;
+      browserInstallSteps.hidden = canPrompt || isIOS || isAndroid;
+      if (!installGuide.open) installGuide.showModal();
+      (canPrompt ? installNow : installOK).focus();
+      installGuideShown = true;
     }
 
     window.addEventListener('beforeinstallprompt', event => {
       event.preventDefault();
+      if (siteInstallButton.hidden || isKakao) return;
       installPrompt = event;
-    });
-    siteInstallButton.addEventListener('click', async () => {
-      if (siteInstallButton.disabled || siteInstallButton.hidden) return;
-      if (!installPrompt) {
-        installGuide.showModal();
-        return;
+      if (installGuide.open) {
+        if (!installNow.disabled) showInstallGuide();
+      } else if (!installGuideShown && (!isAndroid || performance.now() <= 3000)) {
+        showInstallGuide();
       }
-
+    });
+    siteInstallButton.addEventListener('click', showInstallGuide);
+    installNow.addEventListener('click', async () => {
+      if (!installPrompt || !installGuide.open || siteInstallButton.hidden || isKakao) return;
       const promptEvent = installPrompt;
       installPrompt = undefined;
-      siteInstallButton.disabled = true;
+      installNow.disabled = true;
       try {
         await promptEvent.prompt();
+        installGuide.close();
       } catch {
-        if (!siteInstallButton.hidden) installGuide.showModal();
+        if (installGuide.open) showInstallGuide();
       } finally {
-        siteInstallButton.disabled = false;
+        installNow.disabled = false;
       }
     });
     window.addEventListener('appinstalled', () => {
@@ -342,6 +403,11 @@
     });
     standaloneMode.addEventListener('change', updateSiteInstallButton);
     updateSiteInstallButton();
+    if (isIOSSafari && !isKakao) {
+      setTimeout(() => {
+        if (!installGuideShown) showInstallGuide();
+      }, 1000);
+    }
   </script>
   <script src="apps.js"></script>
   <script>
@@ -358,6 +424,36 @@
     const lastDetailMessages = new Map();
     const downloadMessages = ['대장 가족', '대장 친구들', '대장 본인 포함', '셀 수 없음(안 셈)'];
     let opener;
+    let currentApp;
+    const toast = byId('toast');
+    let toastTimer;
+
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      toast.textContent = message;
+      toastTimer = setTimeout(() => { toast.textContent = ''; }, 2000);
+    }
+
+    async function shareApp() {
+      const app = currentApp;
+      if (!app) return;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: app.name, text: app.name + ' - ' + app.line, url: app.url });
+          return;
+        } catch (error) {
+          if (error?.name === 'AbortError') return;
+        }
+      }
+      let message;
+      try {
+        await navigator.clipboard.writeText(app.url);
+        message = '주소를 복사했어요. 카톡에 붙여 넣으세요';
+      } catch {
+        message = '복사가 안 돼요. 주소: ' + app.url;
+      }
+      if (currentApp === app) showToast(message);
+    }
 
     function pickMessage(messages, previous) {
       const choices = messages.filter(message => message !== previous);
@@ -438,6 +534,11 @@
 
     function syncDetail() {
       const app = apps.find(item => '#' + item.id === location.hash);
+      if (currentApp !== app) {
+        clearTimeout(toastTimer);
+        toast.textContent = '';
+      }
+      currentApp = app;
       if (app) {
         byId('detail-title').textContent = app.name;
         byId('detail-icon').src = app.icon;
@@ -493,6 +594,7 @@
     }
     byId('back').addEventListener('click', goBack);
     byId('install').addEventListener('click', openAppLink);
+    byId('share').addEventListener('click', shareApp);
     detail.addEventListener('keydown', event => {
       if (event.key === 'Escape') goBack();
       if (event.key === 'Tab') {
