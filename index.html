@@ -196,6 +196,8 @@
       background: linear-gradient(112deg, var(--plum), #ee2584);
     }
     #install-later { margin-top: 4px; background: transparent; font-size: 1rem; }
+    #open-guide-close { margin-top: 4px; background: transparent; }
+    #open-guide-status:not(:empty) { margin-bottom: 12px; }
   </style>
 </head>
 <body>
@@ -298,6 +300,25 @@
     <form method="dialog">
       <button id="install-ok" class="action primary" type="submit" hidden>알겠어요</button>
       <button id="install-later" class="action" type="submit" hidden>다음에 할게요</button>
+    </form>
+  </dialog>
+  <dialog id="open-guide" class="install-guide" aria-labelledby="open-guide-title">
+    <h2 id="open-guide-title">앱 안에서는 설치 창이 안 떠요</h2>
+    <p id="open-guide-intro" class="install-benefits"></p>
+    <ol id="chrome-open-steps">
+      <li>아래 [열기]를 눌러요</li>
+      <li>열린 화면 위쪽 ⋮ → 'Chrome에서 열기'</li>
+      <li>다시 ⋮ → '앱 설치' (또는 '홈 화면에 추가')</li>
+    </ol>
+    <ol id="safari-open-steps" hidden>
+      <li>아래 [열기]를 눌러요</li>
+      <li>아래쪽 사파리 나침반 아이콘 → 사파리에서 열기</li>
+      <li>공유 버튼 → '홈 화면에 추가'</li>
+    </ol>
+    <p id="open-guide-status" aria-live="polite"></p>
+    <button id="open-guide-open" class="action primary" type="button">열기</button>
+    <form method="dialog">
+      <button id="open-guide-close" class="action" type="submit">닫기</button>
     </form>
   </dialog>
   <script>
@@ -460,10 +481,44 @@
       return choices[Math.floor(Math.random() * choices.length)];
     }
 
+    const openGuide = byId('open-guide');
+    const openGuideStatus = byId('open-guide-status');
+    const openGuideBrowser = isIOS ? '사파리' : '크롬';
+    const testStandalone = new URLSearchParams(location.search).get('standalone') === '1';
+    let openGuideUrl;
+
+    byId('open-guide-intro').textContent = openGuideBrowser + '에서 열어야 설치할 수 있어요.';
+    byId('chrome-open-steps').hidden = isIOS;
+    byId('safari-open-steps').hidden = !isIOS;
+
+    byId('open-guide-open').addEventListener('click', async () => {
+      const url = openGuideUrl;
+      // Start the copy and open the tab in the same tap, so the popup is not blocked.
+      const copied = navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject();
+      const tab = window.open(url, '_blank');
+      openGuide.close();
+      try {
+        await copied;
+        openGuideStatus.textContent =
+          '주소를 복사해 뒀어요. ' + openGuideBrowser + ' 주소창에 붙여 넣어도 돼요.';
+        showToast(openGuideStatus.textContent);
+      } catch {
+        // Opening is still available when clipboard access fails.
+      }
+      if (tab === null) location.href = url;
+    });
+
     function openAppLink(event) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      openInBrowser(event.currentTarget.href);
+      const url = event.currentTarget.href;
+      if (!isKakao && (standaloneMode.matches || navigator.standalone || testStandalone)) {
+        openGuideUrl = url;
+        openGuideStatus.textContent = '';
+        openGuide.showModal();
+        return;
+      }
+      openInBrowser(url);
     }
 
     function make(tag, className, content = '') {
