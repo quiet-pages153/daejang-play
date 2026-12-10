@@ -1,9 +1,11 @@
 // 대장 플레이 진열장. 대장이 허락한 앱만 여기 적는다. 여기 없는 앱은 페이지에 안 나온다.
 // line: 목록 한 줄 소개 / desc: 상세 소개 / points: 이런 점이 좋아요 (실제 있는 기능만)
 // jokes·updates: 유머 문구 4개씩, 열 때마다 하나씩 돌아가며 나옴
+// updated: 마지막 업데이트 날짜, 홈 배너 순서 / banner: 배너 전용 그림, 없으면 첫 사진
 window.DJ_APPS = [
   { id: "moonlight", name: "달빛 오락실", cat: "game", url: "https://quiet-pages153.github.io/moonlight-arcade/",
     icon: "icons/moonlight.png", shots: ["shots/moonlight-1.jpg", "shots/moonlight-2.jpg", "shots/moonlight-3.jpg"], color: "#15102b",
+    updated: "2026-12-03",
     line: "달빛 아래 레트로 오락실. 슈팅, 블록, 점프까지.",
     desc: "밤하늘 아래 작은 오락실이에요. 달토끼를 몰고 별을 쏘는 슈팅과 별 블록을 맞추는 퍼즐을 지금 바로 할 수 있고, 도서관과 개구리 점프는 준비 중이에요.",
     points: ["달토끼 슈팅·별빛 블록 두 게임을 바로 즐겨요", "쉬움·보통·어려움마다 최고점이 따로 남아요", "별빛 블록은 연습하기로 먼저 손을 풀 수 있어요", "구조 도감을 하나씩 채우는 재미"],
@@ -11,6 +13,7 @@ window.DJ_APPS = [
     updates: ["별 크기를 1픽셀 키움. 대장 눈에는 큰 차이", "달이 너무 밝다는 민원 접수, 검토 중", "블록이 안 떨어지는 꿈을 꿔서 고침", "개구리가 아직도 스트레칭 중이라 출시 연기"] },
   { id: "castaway", name: "표류섬", cat: "game", url: "https://quiet-pages153.github.io/castaway-isle/",
     icon: "icons/castaway.png", shots: ["shots/castaway-1.jpg", "shots/castaway-2.jpg", "shots/castaway-3.jpg"], color: "#12202b",
+    updated: "2026-11-29",
     line: "솔직히 재미없음. 토큰만 잡아먹은 섬. 업데이트 예정 없음.",
     desc: "대장 고백: 이 게임은 진짜 재미없어요. 만들다 토큰만 잔뜩 먹고 업데이트도 멈췄어요. 그래도 궁금하면 들어가 보세요. 동물 보호 구역으로 가던 배가 폭풍에 부서지고, 눈을 떠 보니 낯선 섬이에요. 재료를 모으고 도구를 만들며 하루하루 살아남아요.",
     points: ["소년·소녀 중 고르는 주인공, 잘하는 일이 달라요", "나무 베기·사냥·낚시·요리·제작", "가방에 재료와 도구를 모아 관리해요", "날마다 늘어나는 표류 일수"],
@@ -18,6 +21,7 @@ window.DJ_APPS = [
     updates: ["업데이트 예정 없음. 섬이 조용히 잠듦", "구조선 출항 취소. 토큰이 바닥남", "대장이 섬을 떠남. 갈매기만 남음", "다음 업데이트: 없음 (진짜)"] },
   { id: "carrot", name: "캐롯계산기", cat: "tool", url: "https://quiet-pages153.github.io/carrot-calculator/",
     icon: "icons/carrot.png", shots: ["shots/carrot-1.jpg", "shots/carrot-2.jpg", "shots/carrot-3.jpg"], color: "#f7d6ac",
+    updated: "2026-12-03",
     line: "대출, 할부, 생활, 부동산 계산을 한 곳에서.",
     desc: "귀여운 당근 토끼가 지키는 생활 계산기예요. 평소 계산부터 대출 상환, 할부, 부동산 세금까지 탭 하나로 바꿔 가며 계산해요. 계산서는 이미지로 저장·공유하고 A4로 인쇄할 수 있어요.",
     points: ["기본·대출·할부·생활·부동산 다섯 가지 계산", "부동산은 취득세·양도소득세·중개보수까지", "최근 계산을 다시 불러와요", "계산서를 이미지 저장·공유, A4 인쇄"],
@@ -25,6 +29,7 @@ window.DJ_APPS = [
     updates: ["세율 반올림을 고쳐서 대장 마음이 편해짐", "당근을 한 입 덜 먹은 토끼로 교체", "계산 버튼이 너무 눌러져서 더 쫀득하게", "계산은 맞는데 대장 지갑은 안 맞음"] },
   { id: "ttukttak", name: "뚝딱카드", cat: "tool", url: "https://quiet-pages153.github.io/ttukttak-card/",
     icon: "icons/ttukttak.png", shots: ["shots/ttukttak-1.jpg", "shots/ttukttak-2.jpg", "shots/ttukttak-3.jpg"], color: "#FFF6F0",
+    updated: "2026-11-29",
     line: "말씀 카드, 사진 콜라주를 뚝딱 만들어요.",
     desc: "말씀 카드와 공지 카드, 사진 콜라주를 폰에서 바로 만들어요. 예쁜 템플릿을 고르고 글씨만 바꾸면 끝이라, 손재주가 없어도 금방 완성돼요.",
     points: ["말씀·공지 카드 만들기", "사진 1~5장으로 콜라주", "말씀·초대장·성탄 카드 템플릿", "내가 만든 템플릿 내보내기·가져오기"],
@@ -32,6 +37,8 @@ window.DJ_APPS = [
     updates: ["템플릿을 몇 개 더 뚝딱함", "글씨가 삐뚤어지는 걸 대장이 똑바로 폄", "꽃 그림에 물을 줌 (기분상)", "카드가 너무 예뻐서 대장이 질투함"] },
   { id: "dagachi", name: "다같이 놀자", cat: "tool", url: "https://quiet-pages153.github.io/dagachi/",
     icon: "icons/dagachi.png", shots: ["shots/dagachi-1.jpg", "shots/dagachi-2.jpg", "shots/dagachi-3.jpg"], color: "#fef0dd",
+    updated: "2026-12-10",
+    banner: { src: "banners/dagachi.webp", bg: "#de684f" },
     line: "모임이 즐거워지는 놀이 도우미. 게임 아이디어, 뽑기, 게임 도구, 인쇄까지.",
     desc: "교회 소모임이나 친구 모임에서 바로 꺼내 쓰는 놀이 도우미예요. 명단을 한 번 저장해 두면 뽑기·사다리·카드 뒤집기·팀 나누기·이름표에 이름이 알아서 들어가요. 게임 60가지를 상황별(서로 알아가기·분위기 풀기·팀 대결 등)로 고르고, 질문카드, 제시어·초성·밸런스 게임, 모임 순서표와 타이머, 활동지 인쇄까지 한 앱에 있고 인터넷이 없어도 돼요.",
     points: ["뽑기·사다리·카드 뒤집기·팀 나누기를 모임 명단으로 바로", "게임 아이디어 60가지를 상황별로, 즐겨찾기는 홈에서 바로", "순서표·타이머·효과음으로 모임 진행", "이름표·롤링페이퍼·활동지·달력 등 28가지를 A4나 JPG로"],
@@ -39,6 +46,7 @@ window.DJ_APPS = [
     updates: ["카드 뒤집기 입주. 꽝도 직접 뒤집으면 덜 억울함", "사다리에 메모지를 덮음. 미리 보기 금지", "홈 새 단장. 친구 넷이 손을 흔듦", "롤링페이퍼에 말풍선 친구들 등장", "섞기 버튼마다 띠로롱. 대장이 자꾸 누름", "아이콘이 확성기를 듦. 모임 시작!"] },
   { id: "shalom", name: "샬롬견적서", cat: "tool", url: "https://djsk-bible.github.io/shalom-quote/",
     icon: "icons/shalom.png", shots: ["shots/shalom-1.jpg", "shots/shalom-2.jpg", "shots/shalom-3.jpg"], color: "#ffffff",
+    updated: "2026-11-24",
     line: "샬롬광고기획 견적서·거래명세서를 폰에서 바로.",
     desc: "샬롬광고기획의 견적서와 거래명세서를 폰에서 바로 써요. 다 쓰면 PDF나 사진으로 저장해서 카톡으로 보내면 돼요.",
     points: ["견적서·거래명세서 둘 다", "PDF·사진(JPG)으로 저장해 카톡으로 전송", "기기마다 번호 글자로 견적 번호가 안 겹쳐요", "백업 파일로 다른 기기에서도 이어서"],

@@ -9,131 +9,101 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#55074a">
   <style>
-    * { box-sizing: border-box; }
     :root {
-      font-family: system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      color: #241520;
-      background: #fff;
-      --plum: #55074a;
-      --surface: #f8e8f2;
-      --muted: #614258;
+      --ink: #1d1320;
+      --ink2: #3d3140;
+      --line: #ece6ee;
+      --soft: #f6f2f7;
+      --plum: #5b0b49;
+      --pink: #d61f78;
+      --bg: #ffffff;
     }
-    body { margin: 0; font-size: 1rem; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
-    body.detail-open { overflow: hidden; }
+    * { box-sizing: border-box; }
+    body, h1, h2, p { margin: 0; }
+    body { font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+    img { display: block; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    .shell { max-width: 560px; margin: 0 auto; padding: 0 18px 40px; }
+
+    /* 공통 머리 */
+    .top { display: flex; align-items: center; gap: 10px; height: 60px; }
+    .top img { flex: none; width: 32px; height: 32px; border-radius: 9px; }
+    .top h1 { font-size: 1.15rem; letter-spacing: -0.02em; }
+    .chip-btn { margin-inline-start: auto; flex: none; white-space: nowrap; height: 34px; padding: 0 14px; border-radius: 17px; border: 1.5px solid var(--plum); color: var(--plum); font-weight: 700; font-size: .9rem; }
+
+    .tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+    .tabs button { padding: 10px 0 9px; font-weight: 700; font-size: 1rem; color: var(--ink2); border-bottom: 3px solid transparent; }
+    .tabs button[aria-pressed="true"] { color: var(--plum); border-color: var(--plum); }
+
+    body { word-break: keep-all; overflow-wrap: anywhere; }
     [hidden] { display: none !important; }
-    h1, h2, p, figure { margin: 0; }
-    h1, h2 { font-size: 1.375rem; line-height: 1.25; font-weight: 850; }
-    img { display: block; max-width: 100%; }
-    button, input { font: inherit; color: inherit; }
-    button { cursor: pointer; }
     a { color: inherit; text-decoration: none; }
-    :focus-visible, .search:focus-within { outline: 3px solid #a32878; outline-offset: 2px; }
-    .shell { width: 100%; max-width: 480px; margin-inline: auto; background: white; }
-    #store { min-height: 100vh; }
-    .masthead { display: grid; gap: 11px; padding: 16px 16px 0; }
-    .brand { display: flex; align-items: center; gap: 9px; }
-    .brand img { flex: none; border-radius: 12px; object-fit: contain; }
-    .brand h1 { min-width: 0; font-size: 1.25rem; letter-spacing: -.05em; }
-    .brand .site-install {
-      flex: none; margin-inline-start: auto; border-radius: 999px;
-      min-height: 44px; padding-inline: 18px; font-size: 1rem; font-weight: 750;
-      white-space: nowrap;
-    }
-    .hero {
-      position: relative; isolation: isolate; overflow: hidden;
-      padding: 14px 10px 14px 15px; border-radius: 19px;
-      background: linear-gradient(112deg, #55074a, #991057 63%, #ee2584);
-      color: white;
-    }
-    .hero p { max-width: 61%; font-size: .875rem; font-weight: 650; }
-    .hero .welcome {
-      margin-bottom: 7px; font-size: 1.625rem; line-height: 1.12;
-      font-weight: 850; letter-spacing: -.05em;
-    }
-    .hero img {
-      position: absolute; z-index: -1; right: 7px; bottom: 6px;
-      width: min(37%, 122px); height: auto; object-fit: contain; border-radius: 21px;
-    }
-    .search {
-      display: flex; align-items: center; gap: 10px; min-width: 0;
-      padding: 0 12px; border-radius: 13px; background: var(--surface); color: var(--plum);
-    }
-    .search svg { flex: none; }
-    .search input {
-      width: 100%; min-width: 0; min-height: 48px;
-      padding: 0; border: 0; background: transparent; color: #241520;
-    }
-    .search input::placeholder { color: var(--muted); opacity: 1; }
-    .search input:focus { outline: none; }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 0; }
-    .filters .action { min-width: 60px; border-radius: 999px; }
-    .action {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-width: 44px; min-height: 44px; padding: 0 13px; border: 0; border-radius: 13px;
-      background: var(--surface); color: var(--plum); font-weight: 750; text-align: center;
-    }
-    .primary, .action[aria-pressed="true"] { background: var(--plum); color: white; }
-    .featured { padding: 14px 16px 0; }
-    .rail {
-      display: grid; grid-auto-flow: column; grid-auto-columns: min(156px, 72%);
-      gap: 10px; margin-inline: -16px; padding: 8px 16px;
-      overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity;
-      scroll-padding-inline: 16px; scrollbar-width: thin;
-    }
-    .card {
-      display: grid; min-width: 0;
-      scroll-snap-align: start; border-radius: 18px; overflow: hidden;
-      background: var(--surface); box-shadow: 0 3px 10px #55074a33;
-    }
-    .card img, .card strong { grid-area: 1 / 1; }
-    .card img { width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: cover; object-position: top; }
-    .card strong {
-      align-self: end; padding: 28px 12px 10px; color: white; font-size: 1rem;
-      background: linear-gradient(transparent, #200b1af2 70%);
-    }
-    .rail:focus-visible, .card:focus-visible { outline-offset: -3px; }
-    .app-section { padding: 9px 16px 16px; }
-    .apps { display: grid; gap: 16px; list-style: none; margin: 12px 0 0; padding: 0; }
-    .app-row {
-      display: grid; grid-template-columns: minmax(0, 1fr) auto;
-      gap: 12px; align-items: center;
-    }
-    .app-entry {
-      display: grid; grid-template-columns: auto minmax(0, 1fr);
-      align-items: center; gap: 8px; min-height: 44px; border-radius: 14px;
-    }
-    .app-row > .action { min-width: 54px; padding-inline: 8px; font-size: .875rem; }
-    .app-icon { border-radius: 15px; object-fit: cover; flex: none; }
-    .app-entry .app-icon { width: 64px; height: 64px; border-radius: 14px; }
-    .app-copy { min-width: 0; line-height: 1.35; }
-    .app-name { display: block; }
-    .byline, .hint, footer { font-size: .875rem; color: var(--muted); }
-    .byline { display: block; line-height: 1.35; }
-    .app-copy .byline { line-height: inherit; }
-    .app-copy .app-line {
-      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
-      overflow: hidden; text-overflow: ellipsis;
-    }
-    .empty { padding-block: 12px; font-weight: 750; }
-    footer { display: grid; gap: 4px; padding: 24px 16px; text-align: center; }
-    #detail { position: fixed; inset: 0; z-index: 10; overflow-y: auto; background: #fff; }
-    #detail, .detail-shots { scrollbar-width: none; }
-    #detail::-webkit-scrollbar, .detail-shots::-webkit-scrollbar { display: none; }
-    .detail-shell { min-height: 100%; padding: 16px; }
-    #back { gap: 8px; border-radius: 999px; }
-    .detail-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 20px; }
-    .detail-heading div { min-width: 0; }
-    .stats {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px; list-style: none; padding: 0; margin: 18px 0;
-    }
-    .stats li { padding: 9px 5px; border-radius: 18px; background: var(--surface); text-align: center; }
-    .stats .byline, .detail-heading p { line-height: 1.35; }
-    .install { display: flex; width: 100%; }
-    #share {
-      margin-left: auto; min-height: 40px; padding: 0 14px; gap: 6px;
-      font-size: .9375rem; border: 1.5px solid var(--plum); background: white;
-    }
+    :focus-visible { outline: 3px solid #a32878; outline-offset: 2px; }
+
+    .hello { margin: 8px 0 18px; padding: 16px 18px; border-radius: 18px; background: var(--plum); color: #fff; display: flex; align-items: center; gap: 14px; }
+    .hello img { width: 54px; height: 54px; border-radius: 14px; flex: none; }
+    .hello b { font-size: 1.1rem; display: block; }
+    .hello span { font-size: .9rem; opacity: .95; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .tile { display: block; text-align: center; }
+    .tile img { width: 74px; height: 74px; border-radius: 20px; margin: 0 auto 7px; box-shadow: 0 4px 12px rgba(40,10,40,.14); }
+    .tile .nm { font-weight: 700; font-size: .9rem; }
+    .tile .ct { font-size: .78rem; color: var(--ink2); margin-top: 1px; }
+    .quote { margin-top: 26px; border-left: 4px solid var(--pink); padding: 4px 0 4px 12px; }
+    .quote b { font-size: .85rem; color: var(--plum); }
+    .quote p { font-size: .98rem; margin-top: 3px; }
+
+    .foot-note { margin-top: 34px; font-size: .85rem; color: var(--ink2); text-align: center; }
+
+    .ad { position: relative; margin-bottom: 22px; }
+    .ad-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 20px; }
+    .ad-track::-webkit-scrollbar { display: none; }
+    .ad-slide { flex: 0 0 100%; scroll-snap-align: start; display: flex; min-height: 170px; position: relative; overflow: hidden; }
+    .ad-slide .tx { flex: 1; min-width: 0; padding: 16px 4px 16px 18px; display: flex; flex-direction: column; }
+    .ad-slide .new { align-self: flex-start; font-size: .72rem; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: var(--pink); color: #fff; }
+    .ad-slide .nm { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; margin-top: 8px; }
+    .ad-slide .ln { font-size: .86rem; line-height: 1.4; margin: 3px 0 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .ad-slide .go { margin-top: auto; align-self: flex-start; height: 32px; padding: 0 14px; border-radius: 16px; display: inline-grid; place-items: center; flex: none; font-weight: 800; font-size: .86rem; }
+    .ad-slide .pic { width: 44%; flex: none; position: relative; }
+    .ad-slide .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .ad-slide.fullart .tx { flex: 0 0 52%; }
+    .ad-slide.fullart .ln { -webkit-line-clamp: 2; font-weight: 800; font-size: 1.12rem; line-height: 1.35; margin-top: 12px; word-break: keep-all; }
+    .ad-slide.fullart .new { background: #fff; color: #c2412b; }
+    .ad-slide.dark { color: #fff; }
+    .ad-slide.dark .go { background: #fff; color: var(--ink); }
+    .ad-slide.light { color: var(--ink); }
+    .ad-slide.light .go { background: var(--plum); color: #fff; }
+    .ad-tag { position: absolute; right: 10px; bottom: 10px; font-size: .7rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: rgba(0,0,0,.55); color: #fff; }
+    .ad-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+    .ad-dots i { width: 7px; height: 7px; border-radius: 4px; background: #d9cfdc; transition: width .25s; }
+    .ad-dots i.on { width: 20px; background: var(--plum); }
+    .ad-slide:focus-visible { outline-offset: -3px; }
+
+    body.detail-open { overflow: hidden; }
+    #detail { position: fixed; inset: 0; z-index: 10; overflow-y: auto; background: #fff; scrollbar-width: none; }
+    #detail::-webkit-scrollbar, .shots::-webkit-scrollbar { display: none; }
+    .back { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px 0 6px; margin: 12px 0 8px -6px; font-weight: 700; color: var(--ink); border-radius: 18px; }
+    .d-head { display: flex; gap: 16px; align-items: center; }
+    .d-head .ic { width: 84px; height: 84px; flex: none; border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+    .d-head h1 { font-size: 1.45rem; letter-spacing: -0.03em; }
+    .d-head .dev { color: var(--plum); font-weight: 700; font-size: .92rem; margin-top: 2px; }
+    .stats { display: flex; list-style: none; padding: 0; margin: 18px 0 16px; }
+    .stats li { flex: 1; min-width: 0; text-align: center; font-size: .82rem; color: var(--ink2); }
+    .stats li + li { border-left: 1px solid var(--line); }
+    .stats b { display: block; font-size: 1rem; color: var(--ink); }
+    .act { display: flex; gap: 10px; }
+    .act .main { display: grid; place-items: center; flex: 1; height: 46px; border-radius: 23px; background: var(--plum); color: #fff; font-weight: 800; font-size: 1.02rem; }
+    .act .share { align-self: center; flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--line); font-size: 1.1rem; }
+    .shots { display: flex; gap: 10px; overflow-x: auto; margin: 22px -18px 0; padding: 0 18px 4px; scrollbar-width: none; overscroll-behavior-inline: contain; }
+    .shots img { width: 150px; height: 325px; object-fit: cover; border-radius: 16px; flex: none; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+    .d-sec h2 { font-size: 1.1rem; margin: 26px 0 8px; }
+    .d-sec p { line-height: 1.65; font-size: .98rem; }
+    .d-sec ul { list-style: none; margin: 0; padding: 0; }
+    .d-sec li { padding: 7px 0 7px 22px; position: relative; line-height: 1.5; }
+    .d-sec li::before { content: ""; position: absolute; left: 4px; top: .9em; width: 7px; height: 7px; border-radius: 50%; background: var(--pink); }
+    .boss { margin-top: 26px; padding: 14px 16px; border-radius: 14px; background: var(--soft); }
+    .boss b { color: var(--plum); font-size: .88rem; }
+    .boss p { margin-top: 3px; }
     #toast {
       position: fixed; z-index: 11; bottom: calc(16px + env(safe-area-inset-bottom));
       left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px);
@@ -141,48 +111,22 @@
       font-size: 1rem; text-align: center; pointer-events: none;
     }
     #toast:empty { padding: 0; }
-    .hint { margin-top: 8px; }
-    .detail-shot { margin-top: 28px; }
-    .detail-shots {
-      display: flex; gap: 10px; margin-top: 10px; max-width: 100%;
-      overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+
+    .install-guide {
+      --plum: #55074a;
+      --surface: #f8e8f2;
+      line-height: 1.45;
     }
-    .detail-shots img {
-      flex: 0 0 128px; width: 128px; height: auto; aspect-ratio: 390 / 844;
-      border-radius: 18px; scroll-snap-align: start;
+    .install-guide h2 { font-size: 1.375rem; line-height: 1.25; font-weight: 850; }
+    .install-guide .action {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 44px; min-height: 44px; padding: 0 13px; border: 0; border-radius: 13px;
+      background: var(--surface); color: var(--plum); font-weight: 750; text-align: center;
     }
-    .detail-copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 28px; }
-    .detail-copy h2 { margin-bottom: 8px; }
-    .points {
-      display: grid; grid-template-columns: minmax(0, 1fr);
-      gap: 12px; list-style: none; margin: 0; padding: 0;
-    }
-    .points li {
-      display: grid; grid-template-columns: auto minmax(0, 1fr);
-      align-items: start; gap: 10px;
-    }
-    .point-number {
-      display: grid; place-items: center; width: 1.5em; aspect-ratio: 1;
-      border-radius: 50%; background: var(--plum); color: white;
-      font-size: .875rem; font-weight: 750;
-    }
-    .joke p {
-      display: grid; grid-template-columns: auto minmax(0, 1fr);
-      align-items: start; gap: 10px; font-weight: 750;
-    }
-    .quote-mark {
-      color: var(--plum); font-family: Georgia, serif;
-      font-size: 3rem; font-weight: 900; line-height: .8;
-    }
-    .update-label {
-      display: inline-block; margin-inline-end: 6px; padding: 2px 8px;
-      border-radius: 999px; background: var(--plum); color: white;
-      font-size: .875rem; font-weight: 750;
-    }
-    .shell { overflow-wrap: anywhere; }
+    .install-guide .action.primary { color: white; }
     .install-guide {
       width: min(340px, 92vw); max-width: none; padding: 20px;
-      color: inherit; border: 0; border-radius: 24px; background: white;
+      color: #241520; border: 0; border-radius: 24px; background: white;
       overflow-wrap: anywhere; text-align: center;
     }
     .install-guide::backdrop { background: rgb(42 15 38 / 55%); }
@@ -202,77 +146,57 @@
 </head>
 <body>
   <div id="store" class="shell">
-    <header class="masthead">
-      <div class="brand">
-        <img src="logo.png" alt="" width="40" height="40">
-        <h1>대장 플레이</h1>
-        <button id="site-install" class="action primary site-install" type="button" hidden>앱 설치</button>
-      </div>
-      <div class="hero">
-        <p class="welcome">어서 와요,<br>대장 플레이</p>
-        <p id="greeting"></p>
-        <img src="logo.png" alt="" width="122" height="122">
-      </div>
-      <label class="search">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.4 4.4"/></svg>
-        <input id="search" type="search" aria-label="앱 이름 또는 설명 검색" placeholder="앱 이름 또는 설명 검색" autocomplete="off">
-      </label>
+    <header class="top">
+      <img src="logo.png" alt="" width="32" height="32">
+      <h1>대장 플레이</h1>
+      <button id="site-install" class="chip-btn" type="button" hidden>앱 설치</button>
     </header>
     <main>
-      <div class="filters" role="group" aria-label="앱 분류">
-        <button class="action" type="button" data-category="all" aria-pressed="true">전체</button>
-        <button class="action" type="button" data-category="game" aria-pressed="false">게임</button>
-        <button class="action" type="button" data-category="tool" aria-pressed="false">도구</button>
+      <div class="hello">
+        <img src="logo.png" alt="" width="54" height="54">
+        <div><b>어서 와요</b><span id="greeting"></span></div>
       </div>
-      <section id="featured" class="featured" aria-labelledby="featured-title">
-        <h2 id="featured-title">대장 추천</h2>
-        <div id="rail" class="rail" role="region" aria-label="추천 앱 가로 목록" tabindex="0"></div>
+      <section class="ad" aria-label="새로 업데이트">
+        <div id="ad-track" class="ad-track"></div>
+        <div id="ad-dots" class="ad-dots" aria-hidden="true"></div>
       </section>
-      <section class="app-section" aria-labelledby="apps-title">
-        <h2 id="apps-title">앱 목록</h2>
-        <ul id="apps" class="apps" aria-label="앱 목록"></ul>
-        <p id="empty" class="empty" role="status" hidden>대장이 아직 안 만듦</p>
-      </section>
+      <nav class="tabs" aria-label="앱 분류">
+        <button type="button" data-category="all" aria-pressed="true">전체</button>
+        <button type="button" data-category="game" aria-pressed="false">게임</button>
+        <button type="button" data-category="tool" aria-pressed="false">도구</button>
+      </nav>
+      <ul id="apps" class="grid" aria-label="앱 목록"></ul>
+      <div class="quote"><b id="home-joke-title"></b><p id="home-joke"></p></div>
     </main>
-    <footer><p id="footer-message">결제 없음 · 광고 없음 · 대장 잔소리만 있음</p><p>© 대장</p></footer>
+    <footer class="foot-note">고객센터: 대장에게 직접 말하기</footer>
   </div>
   <div id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
-    <main class="shell detail-shell">
-      <button id="back" class="action" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+    <main class="shell">
+      <button id="back" class="back" type="button">
+        <span aria-hidden="true">←</span>
         뒤로
       </button>
-      <div class="detail-heading">
-        <img id="detail-icon" class="app-icon" alt="" width="88" height="88">
-        <div><h1 id="detail-title"></h1><p class="byline">개발자: 대장</p></div>
-        <button id="share" class="action" type="button"><span aria-hidden="true">↗</span>공유</button>
+      <div class="d-head">
+        <img id="detail-icon" class="ic" alt="" width="84" height="84">
+        <div><h1 id="detail-title"></h1><p id="detail-dev" class="dev"></p></div>
       </div>
       <ul class="stats" aria-label="앱 정보">
-        <li><strong>★5.0</strong><span class="byline">(리뷰 1개)</span></li>
-        <li><strong>다운로드</strong><span id="downloads" class="byline"></span></li>
-        <li><strong>광고</strong><span class="byline">0개</span></li>
+        <li><b>★5.0</b>리뷰 1개</li>
+        <li><b id="downloads"></b>다운로드</li>
+        <li><b>0개</b>광고</li>
       </ul>
-      <a id="install" class="action primary install">설치하러 가기</a>
-      <p class="hint">크롬(아이폰은 사파리)에서 열리면 메뉴의 '홈 화면에 추가'를 누르면 설치돼요</p>
-      <section class="detail-shot" aria-labelledby="preview-title">
-        <h2 id="preview-title">미리 보기</h2>
-        <div id="detail-shots" class="detail-shots"></div>
-      </section>
-      <div class="detail-copy">
-        <section><h2>앱 소개</h2><p id="detail-desc"></p></section>
-        <section>
-          <h2>이런 점이 좋아요</h2>
-          <ol id="detail-points" class="points" role="list"></ol>
-        </section>
-        <section class="joke">
-          <h2>대장 한마디</h2>
-          <p><span class="quote-mark" aria-hidden="true">“</span><span id="detail-joke"></span></p>
-        </section>
-        <section class="update">
-          <h2>업데이트 소식</h2>
-          <p><span class="update-label">새 소식</span><span id="detail-update"></span></p>
-        </section>
+      <div class="act">
+        <a id="install" class="main">설치하러 가기</a>
+        <button id="share" class="share" type="button" aria-label="공유">↗</button>
       </div>
+      <div id="detail-shots" class="shots" role="region" aria-label="미리 보기" tabindex="0"></div>
+      <section class="d-sec"><h2>앱 소개</h2><p id="detail-desc"></p></section>
+      <section class="d-sec">
+        <h2>이런 점이 좋아요</h2>
+        <ul id="detail-points" role="list"></ul>
+      </section>
+      <div class="boss"><b>대장 한마디</b><p id="detail-joke"></p></div>
+      <section class="d-sec"><h2>업데이트 소식</h2><p id="detail-update"></p></section>
     </main>
     <div id="toast" role="status"></div>
   </div>
@@ -437,8 +361,7 @@
     const store = byId('store');
     const detail = byId('detail');
     const detailShots = byId('detail-shots');
-    const search = byId('search');
-    const rail = byId('rail');
+    const adTrack = byId('ad-track');
     const list = byId('apps');
     const tabs = document.querySelectorAll('[data-category]');
     let category = 'all';
@@ -548,43 +471,100 @@
       return link;
     }
 
-    function renderApps() {
-      const query = search.value.trim().normalize('NFC').toLowerCase();
-      const visible = apps.filter(app => (category === 'all' || app.cat === category) &&
-        (app.name + ' ' + app.line).normalize('NFC').toLowerCase().includes(query));
-      rail.replaceChildren();
-      rail.scrollLeft = 0;
-      list.replaceChildren();
-      byId('featured').hidden = visible.length === 0;
-      byId('empty').hidden = visible.length !== 0;
+    const categoryName = app => app.cat === 'game' ? '게임' : '도구';
 
-      for (const app of visible) {
-        const card = detailLink(app, 'card');
-        const shot = makeShot(app.shots[0], '');
-        shot.style.backgroundColor = app.color;
-        card.append(shot, make('strong', '', app.name));
-        rail.append(card);
+    function isDark(hex) {
+      const color = parseInt(hex.slice(1), 16);
+      const red = color >> 16;
+      const green = (color >> 8) & 255;
+      const blue = color & 255;
+      return (red * 299 + green * 587 + blue * 114) / 1000 < 140;
+    }
 
-        const row = make('li', 'app-row');
-        const entry = detailLink(app, 'app-entry');
-        const icon = make('img', 'app-icon');
-        icon.src = app.icon;
-        icon.alt = '';
-        icon.width = icon.height = 54;
-        const copy = make('span', 'app-copy');
-        const line = make('span', 'byline app-line', app.line);
-        line.title = app.line;
-        copy.append(make('strong', 'app-name', app.name),
-          line,
-          make('span', 'byline', '★5.0 · ' + (app.cat === 'game' ? '게임' : '도구')));
-        entry.append(icon, copy);
-        const open = make('a', 'action primary', '열기');
-        open.href = app.url;
-        open.addEventListener('click', openAppLink);
-        open.setAttribute('aria-label', app.name + ' 열기');
-        row.append(entry, open);
-        list.append(row);
+    function makeSlide(app) {
+      const style = app.banner ? 'dark fullart' : isDark(app.color) ? 'dark' : 'light';
+      const slide = detailLink(app, 'ad-slide ' + style);
+      slide.setAttribute('aria-label', app.name + ' 보러 가기');
+      const copy = make('div', 'tx');
+      if (app.updated) {
+        const [, month, day] = app.updated.split('-');
+        copy.append(make('span', 'new', `NEW · ${+month}월 ${+day}일`));
       }
+      if (app.banner) {
+        slide.style.background = `${app.banner.bg} url("${app.banner.src}") right center / cover no-repeat`;
+        copy.append(make('div', 'ln', app.line.split(/[.!?]/)[0]));
+      } else {
+        slide.style.backgroundColor = app.color;
+        copy.append(make('div', 'nm', app.name), make('div', 'ln', app.line));
+      }
+      copy.append(make('span', 'go', '보러 가기'));
+      slide.append(copy);
+      if (!app.banner) {
+        const picture = make('div', 'pic');
+        picture.append(makeShot(app.shots[0], ''), make('span', 'ad-tag', '광고 아님'));
+        slide.append(picture);
+      }
+      return slide;
+    }
+
+    function startAd() {
+      // Stable sorting keeps apps.js order for matching dates.
+      const recent = apps.filter(app => app.updated)
+        .sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 2);
+      adTrack.parentElement.hidden = recent.length === 0;
+      const dots = recent.map((_, index) => make('i', index === 0 ? 'on' : ''));
+      adTrack.replaceChildren(...recent.map(makeSlide));
+      byId('ad-dots').replaceChildren(...dots);
+      if (recent.length < 2) return;
+
+      const activeIndex = () => Math.round(adTrack.scrollLeft / adTrack.clientWidth);
+      adTrack.addEventListener('scroll', () => {
+        dots.forEach((dot, index) => dot.classList.toggle('on', index === activeIndex()));
+      }, { passive: true });
+
+      const heldPointers = new Set();
+      let resumeAt = 0;
+      adTrack.addEventListener('pointerdown', event => heldPointers.add(event.pointerId));
+      function releasePointer(event) {
+        if (heldPointers.delete(event.pointerId)) resumeAt = performance.now() + 3000;
+      }
+      window.addEventListener('pointerup', releasePointer);
+      window.addEventListener('pointercancel', releasePointer);
+      window.addEventListener('blur', () => {
+        if (heldPointers.size) resumeAt = performance.now() + 3000;
+        heldPointers.clear();
+      });
+      // Touch scrolling can cancel the pointer before the finger leaves the screen.
+      let touching = false;
+      adTrack.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+      function endTouch(event) {
+        touching = event.targetTouches.length > 0;
+        resumeAt = performance.now() + 3000;
+      }
+      adTrack.addEventListener('touchend', endTouch, { passive: true });
+      adTrack.addEventListener('touchcancel', endTouch, { passive: true });
+
+      setInterval(() => {
+        if (document.hidden || currentApp || touching || heldPointers.size || performance.now() < resumeAt) return;
+        const next = (activeIndex() + 1) % recent.length;
+        adTrack.scrollTo({ left: next * adTrack.clientWidth, behavior: 'smooth' });
+      }, 4000);
+    }
+
+    function renderApps() {
+      const visible = apps.filter(app => category === 'all' || app.cat === category);
+      list.replaceChildren(...visible.map(app => {
+        const item = make('li', '');
+        const tile = detailLink(app, 'tile');
+        const icon = makeShot(app.icon, '');
+        icon.width = icon.height = 74;
+        tile.append(icon, make('div', 'nm', app.name), make('div', 'ct', categoryName(app)));
+        item.append(tile);
+        return item;
+      }));
+      const app = pickMessage(apps);
+      byId('home-joke-title').textContent = '대장 한마디 · ' + app.name;
+      byId('home-joke').textContent = pickMessage(app.jokes);
     }
 
     function syncDetail() {
@@ -601,13 +581,8 @@
           makeShot(src, app.name + ' 화면 ' + (index + 1))
         ));
         byId('detail-desc').textContent = app.desc;
-        byId('detail-points').replaceChildren(...app.points.map((point, index) => {
-          const card = make('li', '');
-          const number = make('span', 'point-number', index + 1);
-          number.setAttribute('aria-hidden', 'true');
-          card.append(number, make('span', '', point));
-          return card;
-        }));
+        byId('detail-dev').textContent = '대장 · ' + categoryName(app);
+        byId('detail-points').replaceChildren(...app.points.map(point => make('li', '', point)));
         const previous = lastDetailMessages.get(app.id);
         const joke = pickMessage(app.jokes, previous?.joke);
         const update = pickMessage(app.updates, previous?.update);
@@ -626,7 +601,7 @@
         detail.hidden = true;
         store.inert = false;
         document.body.classList.remove('detail-open');
-        (opener?.isConnected ? opener : search).focus({ preventScroll: true });
+        (opener?.isConnected ? opener : document.querySelector('.tabs [aria-pressed="true"]')).focus({ preventScroll: true });
       }
     }
 
@@ -639,7 +614,6 @@
       }
     }
 
-    search.addEventListener('input', renderApps);
     for (const tab of tabs) {
       tab.addEventListener('click', () => {
         category = tab.dataset.category;
@@ -654,7 +628,7 @@
       if (event.key === 'Escape') goBack();
       if (event.key === 'Tab') {
         const first = byId('back');
-        const last = byId('install');
+        const last = detailShots;
         if ((event.shiftKey && document.activeElement === first) ||
             (!event.shiftKey && document.activeElement === last)) {
           event.preventDefault();
@@ -663,17 +637,8 @@
       }
     });
     window.addEventListener('hashchange', syncDetail);
-    byId('greeting').textContent = pickMessage([
-      '오늘도 대장이 만든 앱 구경하세요',
-      '대장이 밤새 만든 앱들이에요',
-      '마음에 들면 대장에게 칭찬 한마디'
-    ]);
-    byId('footer-message').textContent = pickMessage([
-      '결제 없음 · 광고 없음 · 대장 잔소리만 있음',
-      '모든 앱 무료 · 대신 칭찬은 유료',
-      '고객센터: 대장에게 직접 말하기',
-      '별점 5.0 · 평가자 1명(대장)'
-    ]);
+    byId('greeting').textContent = `앱 ${apps.length}개, 광고 0개, 전부 대장표`;
+    startAd();
     renderApps();
     syncDetail();
   </script>
