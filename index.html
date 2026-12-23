@@ -236,8 +236,8 @@
     </ol>
     <ol id="pc-open-steps" hidden>
       <li>아래 [주소 복사]를 눌러요</li>
-      <li>크롬을 열고 주소창에 붙여 넣어요 (Ctrl+V)</li>
-      <li>앱 화면의 설치 단추를 눌러요. 없으면 크롬 오른쪽 위 ⋮ → '전송, 저장, 공유' → '페이지를 앱으로 설치'</li>
+      <li>평소 쓰는 크롬이나 엣지 주소창에 붙여 넣어요 (Ctrl+V)</li>
+      <li>앱 화면의 설치 단추를 눌러요. 없으면 오른쪽 위 점 세 개 메뉴에서 '앱으로 설치'를 찾아요</li>
     </ol>
     <ol id="safari-open-steps" hidden>
       <li>아래 [열기]를 눌러요</li>
@@ -415,7 +415,7 @@
     const testStandalone = new URLSearchParams(location.search).get('standalone') === '1';
     let openGuideUrl;
 
-    byId('open-guide-intro').textContent = openGuideBrowser + '에서 열어야 설치할 수 있어요.';
+    byId('open-guide-intro').textContent = (isAndroid || isIOS ? openGuideBrowser : '크롬이나 엣지') + '에서 열어야 설치할 수 있어요.';
     const isPC = !isAndroid && !isIOS;
     byId('chrome-open-steps').hidden = !isAndroid;
     byId('pc-open-steps').hidden = !isPC;
@@ -428,9 +428,9 @@
         // On a PC, keep the steps on screen while the user switches to Chrome.
         try {
           await navigator.clipboard.writeText(url);
-          openGuideStatus.textContent = '주소를 복사했어요. 크롬 주소창에 붙여 넣으세요.';
+          openGuideStatus.textContent = '주소를 복사했어요. 크롬이나 엣지 주소창에 붙여 넣으세요.';
         } catch {
-          openGuideStatus.textContent = '복사가 안 됐어요. 크롬에 이 주소를 적어 주세요: ' + url;
+          openGuideStatus.textContent = '복사가 안 됐어요. 크롬이나 엣지에 이 주소를 적어 주세요: ' + url;
         }
         return;
       }
