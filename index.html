@@ -140,6 +140,8 @@
       background: linear-gradient(112deg, var(--plum), #ee2584);
     }
     #install-later { margin-top: 4px; background: transparent; font-size: 1rem; }
+    #open-guide-copy { margin-top: 10px; }
+    #open-guide-copy[hidden] { display: none; }
     #open-guide-close { margin-top: 4px; background: transparent; }
     #open-guide-status:not(:empty) { margin-bottom: 12px; }
   </style>
@@ -235,9 +237,9 @@
       <li>다시 ⋮ → '앱 설치' (또는 '홈 화면에 추가')</li>
     </ol>
     <ol id="pc-open-steps" hidden>
-      <li>아래 [주소 복사]를 눌러요</li>
-      <li>평소 쓰는 크롬이나 엣지 주소창에 붙여 넣어요 (Ctrl+V)</li>
-      <li>앱 화면의 설치 단추를 눌러요. 없으면 오른쪽 위 점 세 개 메뉴에서 '앱으로 설치'를 찾아요</li>
+      <li>아래 [열기]를 눌러요</li>
+      <li>열린 화면의 설치 단추를 눌러요. 없으면 오른쪽 위 점 세 개 메뉴에서 '앱으로 설치'를 찾아요</li>
+      <li>그래도 없으면 [주소 복사]를 누르고 크롬이나 엣지 주소창에 붙여 넣어요 (Ctrl+V)</li>
     </ol>
     <ol id="safari-open-steps" hidden>
       <li>아래 [열기]를 눌러요</li>
@@ -246,6 +248,7 @@
     </ol>
     <p id="open-guide-status" aria-live="polite"></p>
     <button id="open-guide-open" class="action primary" type="button">열기</button>
+    <button id="open-guide-copy" class="action" type="button" hidden>주소 복사</button>
     <form method="dialog">
       <button id="open-guide-close" class="action" type="submit">닫기</button>
     </form>
@@ -419,21 +422,21 @@
     const isPC = !isAndroid && !isIOS;
     byId('chrome-open-steps').hidden = !isAndroid;
     byId('pc-open-steps').hidden = !isPC;
-    if (isPC) byId('open-guide-open').textContent = '주소 복사';
+    byId('open-guide-copy').hidden = !isPC;
     byId('safari-open-steps').hidden = !isIOS;
+
+    byId('open-guide-copy').addEventListener('click', async () => {
+      // Keep the steps on screen while the user switches to the browser.
+      try {
+        await navigator.clipboard.writeText(openGuideUrl);
+        openGuideStatus.textContent = '주소를 복사했어요. 크롬이나 엣지 주소창에 붙여 넣으세요.';
+      } catch {
+        openGuideStatus.textContent = '복사가 안 됐어요. 크롬이나 엣지에 이 주소를 적어 주세요: ' + openGuideUrl;
+      }
+    });
 
     byId('open-guide-open').addEventListener('click', async () => {
       const url = openGuideUrl;
-      if (isPC) {
-        // On a PC, keep the steps on screen while the user switches to Chrome.
-        try {
-          await navigator.clipboard.writeText(url);
-          openGuideStatus.textContent = '주소를 복사했어요. 크롬이나 엣지 주소창에 붙여 넣으세요.';
-        } catch {
-          openGuideStatus.textContent = '복사가 안 됐어요. 크롬이나 엣지에 이 주소를 적어 주세요: ' + url;
-        }
-        return;
-      }
       // Start the copy and open the tab in the same tap, so the popup is not blocked.
       const copied = navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject();
       const tab = window.open(url, '_blank');
@@ -441,7 +444,7 @@
       try {
         await copied;
         openGuideStatus.textContent =
-          '주소를 복사해 뒀어요. ' + openGuideBrowser + ' 주소창에 붙여 넣어도 돼요.';
+          '주소를 복사해 뒀어요. ' + (isPC ? '크롬이나 엣지' : openGuideBrowser) + ' 주소창에 붙여 넣어도 돼요.';
         showToast(openGuideStatus.textContent);
       } catch {
         // Opening is still available when clipboard access fails.
