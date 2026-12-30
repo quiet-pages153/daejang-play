@@ -8,6 +8,12 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="대장이 만든 앱 모음 가게. 광고 0개, 전부 대장표.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="대장 플레이">
+  <meta property="og:description" content="대장이 만든 앱 모음 가게. 광고 0개, 전부 대장표.">
+  <meta property="og:url" content="https://quiet-pages153.github.io/daejang-play/">
+  <meta property="og:image" content="https://quiet-pages153.github.io/daejang-play/icon-512.png">
   <style>
     :root {
       --ink: #1d1320;
@@ -26,10 +32,11 @@
     .shell { max-width: 560px; margin: 0 auto; padding: 0 18px 40px; }
 
     /* 공통 머리 */
-    .top { display: flex; align-items: center; gap: 10px; height: 60px; }
+    .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-height: 60px; padding: 8px 0; }
     .top img { flex: none; width: 32px; height: 32px; border-radius: 9px; }
     .top h1 { font-size: 1.15rem; letter-spacing: -0.02em; }
-    .chip-btn { margin-inline-start: auto; flex: none; white-space: nowrap; height: 34px; padding: 0 14px; border-radius: 17px; border: 1.5px solid var(--plum); color: var(--plum); font-weight: 700; font-size: .9rem; }
+    .top-btns { display: flex; gap: 8px; margin-inline-start: auto; }
+    .chip-btn { flex: none; white-space: nowrap; height: 34px; padding: 0 14px; border-radius: 17px; border: 1.5px solid var(--plum); color: var(--plum); font-weight: 700; font-size: .9rem; }
 
     .tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
     .tabs button { padding: 10px 0 9px; font-weight: 700; font-size: 1rem; color: var(--ink2); border-bottom: 3px solid transparent; }
@@ -151,7 +158,10 @@
     <header class="top">
       <img src="logo.png" alt="" width="32" height="32">
       <h1>대장 플레이</h1>
-      <button id="site-install" class="chip-btn" type="button" hidden>앱 설치</button>
+      <div class="top-btns">
+        <button id="site-share" class="chip-btn" type="button" aria-label="대장 플레이 링크 보내기">공유</button>
+        <button id="site-install" class="chip-btn" type="button" hidden>앱 설치</button>
+      </div>
     </header>
     <main>
       <div class="hello">
@@ -200,8 +210,8 @@
       <div class="boss"><b>대장 한마디</b><p id="detail-joke"></p></div>
       <section class="d-sec"><h2>업데이트 소식</h2><p id="detail-update"></p></section>
     </main>
-    <div id="toast" role="status"></div>
   </div>
+  <div id="toast" role="status"></div>
   <dialog id="install-guide" class="install-guide" aria-labelledby="install-guide-title">
     <img src="logo.png" alt="" width="72" height="72">
     <h2 id="install-guide-title">대장 플레이를 폰에 깔아요</h2>
@@ -386,25 +396,40 @@
       toastTimer = setTimeout(() => { toast.textContent = ''; }, 2000);
     }
 
+    async function copyLink(url) {
+      try {
+        await navigator.clipboard.writeText(url);
+        return '주소를 복사했어요. 카톡에 붙여 넣으세요';
+      } catch {
+        return '복사가 안 돼요. 주소: ' + url;
+      }
+    }
+
+    // true: 공유 창으로 보냈거나 사용자가 닫음, false: 공유 창을 쓸 수 없음
+    async function openShare(data) {
+      if (!navigator.share) return false;
+      try {
+        await navigator.share(data);
+        return true;
+      } catch (error) {
+        return error?.name === 'AbortError';
+      }
+    }
+
     async function shareApp() {
       const app = currentApp;
       if (!app) return;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: app.name, text: app.name + ' - ' + app.line, url: app.url });
-          return;
-        } catch (error) {
-          if (error?.name === 'AbortError') return;
-        }
-      }
-      let message;
-      try {
-        await navigator.clipboard.writeText(app.url);
-        message = '주소를 복사했어요. 카톡에 붙여 넣으세요';
-      } catch {
-        message = '복사가 안 돼요. 주소: ' + app.url;
-      }
+      if (await openShare({ title: app.name, text: app.name + ' - ' + app.line, url: app.url })) return;
+      const message = await copyLink(app.url);
       if (currentApp === app) showToast(message);
+    }
+
+    // 대장 플레이 자체의 링크. 폰은 공유 창, 컴퓨터는 카톡에 붙여 넣기 쉽게 바로 복사.
+    async function shareStore() {
+      const url = new URL('./', location.origin + location.pathname).href;
+      if (!isPC && await openShare({ title: '대장 플레이', text: '대장 플레이 - 대장이 만든 앱 모음 가게', url })) return;
+      const message = await copyLink(url);
+      if (!currentApp) showToast(message);
     }
 
     function pickMessage(messages, previous) {
@@ -645,6 +670,7 @@
     byId('back').addEventListener('click', goBack);
     byId('install').addEventListener('click', openAppLink);
     byId('share').addEventListener('click', shareApp);
+    byId('site-share').addEventListener('click', shareStore);
     detail.addEventListener('keydown', event => {
       if (event.key === 'Escape') goBack();
       if (event.key === 'Tab') {
