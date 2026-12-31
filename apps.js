@@ -78,7 +78,7 @@ window.DJ_APPS = [
     updates: ["구분을 바꾸면 줄이 숨던 버릇을 고침", "고른 거래끼리 합계를 보여 줌. 암산 은퇴", "제목을 누르면 줄을 섬. 새치기 금지", "되돌리기 단추 있음. 인생에는 아직 없음"] },
   { id: "easyviewer", name: "쉬운뷰어", cat: "tool", url: "https://quiet-pages153.github.io/easy-viewer/",
     icon: "icons/easyviewer.png", shots: ["shots/easyviewer-1.jpg", "shots/easyviewer-2.jpg", "shots/easyviewer-3.jpg"], color: "#0a48cf",
-    updated: "2026-12-30",
+    updated: "2026-12-31",
     line: "PDF를 책장에 꽂아 두고, 소책자로 인쇄하는 뷰어.",
     desc: "한 번 연 PDF를 책장에 꽂아 두고, 보던 쪽부터 이어서 보는 뷰어예요. 프린트를 누르면 소책자 순서로 한 면에 두 쪽씩 배치해 주고, 홀수·짝수 페이지와 역순을 골라요. 컴퓨터에서는 바로 인쇄하고, 폰에서는 PDF로 저장해요. 양면 기능이 없는 프린터로 소책자를 찍을 때 쓰면 돼요. 파일은 기기 밖으로 나가지 않고, 설치하면 인터넷이 없어도 열려요.",
     points: ["연 PDF가 책장에 보관되고, 보던 쪽부터 이어 보기", "소책자 배치: 한 면에 2쪽씩, 접는 순서대로", "홀수·짝수 페이지와 역순을 골라 바로 인쇄(컴퓨터)나 PDF 저장", "인쇄될 모양을 미리 보기"],
